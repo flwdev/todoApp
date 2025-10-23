@@ -1,17 +1,17 @@
 "use client";
 
-import type { TaskFilters } from "@/types/task";
+import type { TaskFilters as TaskFiltersState } from "@/types/task";
 import { TASK_PRIORITIES, TASK_STATUSES } from "@/lib/constants";
 import { clsx } from "clsx";
 import { Filter, Search } from "lucide-react";
 
 type TaskFiltersProps = {
-  filters: TaskFilters;
-  setFilters: (filters: Partial<TaskFilters>) => void;
+  filters: TaskFiltersState;
+  setFilters: (filters: Partial<TaskFiltersState>) => void;
   tags: string[];
 };
 
-const DUE_OPTIONS: Array<{ label: string; value: TaskFilters["due"] }> = [
+const DUE_OPTIONS: Array<{ label: string; value: TaskFiltersState["due"] }> = [
   { label: "All", value: "all" },
   { label: "Due today", value: "today" },
   { label: "This week", value: "week" },
@@ -40,21 +40,25 @@ export const TaskFilters = ({ filters, setFilters, tags }: TaskFiltersProps) => 
         <CustomSelect
           label="Status"
           value={filters.status}
-          onChange={(value) => setFilters({ status: value as TaskFilters["status"] })}
+          onChange={(value) =>
+            setFilters({ status: value as TaskFiltersState["status"] })
+          }
           options={[{ label: "All", value: "all" }, ...TASK_STATUSES]}
         />
         <CustomSelect
           label="Priority"
           value={filters.priority}
           onChange={(value) =>
-            setFilters({ priority: value as TaskFilters["priority"] })
+            setFilters({ priority: value as TaskFiltersState["priority"] })
           }
           options={[{ label: "All", value: "all" }, ...TASK_PRIORITIES]}
         />
         <CustomSelect
           label="Tag"
           value={filters.tag}
-          onChange={(value) => setFilters({ tag: value as TaskFilters["tag"] })}
+          onChange={(value) =>
+            setFilters({ tag: value as TaskFiltersState["tag"] })
+          }
           options={[
             { label: "All", value: "all" },
             ...tags.map((tag) => ({ label: `#${tag}`, value: tag }))
@@ -63,7 +67,7 @@ export const TaskFilters = ({ filters, setFilters, tags }: TaskFiltersProps) => 
         <CustomSelect
           label="Due"
           value={filters.due}
-          onChange={(value) => setFilters({ due: value as TaskFilters["due"] })}
+          onChange={(value) => setFilters({ due: value as TaskFiltersState["due"] })}
           options={DUE_OPTIONS}
         />
       </div>

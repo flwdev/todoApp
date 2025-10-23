@@ -1,18 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
-const sans = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans"
-});
-
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display"
-});
 
 export const metadata: Metadata = {
   title: "FocusFlow Todos",
@@ -39,8 +26,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
-      <body className="bg-slate-950 text-slate-50 antialiased">{children}</body>
+    <html lang="en">
+      <body className="bg-slate-950 text-slate-50 antialiased font-sans">
+        {children}
+      </body>
     </html>
   );
 }

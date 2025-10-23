@@ -10,8 +10,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "Inter", "sans-serif"],
-        sans: ["var(--font-sans)", "Inter", "sans-serif"]
+        display: ["Space Grotesk", "ui-rounded", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
       },
       colors: {
         brand: {
